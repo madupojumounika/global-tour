@@ -1,72 +1,87 @@
-# 🌍🛩️ Globe Tour
+# GlobalTour — Full-Stack Travel Platform (MERN + Vite)
 
-Globe Tour is a modern travel exploration platform where users can **discover tourist destinations around the world**, **analyze travel budgets**, and get guidance from an **AI-powered travel assistant**.  
-The project aims to simplify trip planning by combining exploration, budgeting, and intelligent assistance in one place.
+GlobalTour is a modern full-stack travel web application built with **React**, **Vite**, **Tailwind CSS**, **Node.js / Express**, and **MongoDB**. Tourists can explore curated global and domestic packages, search any destination worldwide with live weather and nearby landmarks, analyze budgets in multiple currencies, sign up or sign in, and manage trip reservations.
 
----
+## Key Features
 
-## ✨ Features
+- **Curated Worldwide Packages**: 19 tours across Asia, Europe, Americas, Africa, Oceania, and India with highlights, inclusions, and day-by-day itineraries.
+- **World Search & Custom Trip Builder**: Search any city or landmark on Earth via **OpenStreetMap Nominatim**, inspect real nearby attractions (**Wikipedia GeoSearch**), live 5-day weather (**Open-Meteo**), and country essentials (**REST Countries**), then build and reserve a custom trip.
+- **Live Multi-Currency Conversion**: Real-time exchange rates (`USD`, `EUR`, `GBP`, `INR`, `JPY`, `AUD`, `CAD`, `AED`) via **Frankfurter API**.
+- **Interactive Budget Analyzer**: Estimates flights, accommodation, dining, activities, and buffer across trip length, traveler count, and travel style.
+- **Full-Page Authentication & Protected Bookings**: Dedicated Sign In / Create Account experience powered by **JWT** + `bcryptjs` and **MongoDB**, requiring login/signup before confirming reservations.
+- **Travel Concierge**: Built-in travel guide with optional external API support (`VITE_GOOGLE_API_KEY`).
 
-### 🌐 Explore Tourist Places
-- 🗺️ Explore popular tourist destinations across the globe
-- 🏰 View key attractions and highlights
-- ✨ Simple and user-friendly interface
-
-### 💰 Budget Analysis
-- 📊 Analyze and estimate travel expenses
-- 💡 Helps users plan trips within their budget
-- 🔮 Designed for future personalized budget calculations
-
-### 🤖 AI Travel Assistant
-- 🧠 AI assistant to guide users during trip planning
-- ❓ Answers travel-related questions
-- 🌟 Suggests destinations, budget tips, and travel ideas
-
-### 🎫 Ticket Booking (Upcoming Feature)
-- ✈️ Direct ticket booking from the platform
-- 🛫 Seamless travel planning experience
----
-## 🚀 Future Enhancements
-- 👤 User authentication and profiles
-- 🎯 Personalized travel recommendations
-- 🏨 Hotel and travel package booking
-- 💱 Real-time price comparison
-- 🌐 Multi-language support
----
-
-## 🛠️ Tech Stack
-
-- Frontend: React.js, Tailwind CSS, Lucide React (Icons)
-- Backend-as-a-Service: Firebase (Firestore, Authentication)
-- AI Integration: Google Gemini API
-- State Management: React Hooks (useState, useEffect, useMemo, useRef)
-
----
 ## Project Structure
-```md
-src/
-│   App.css
-│   App.js
-│   App.jsx
-│   firebaseConfig.js
-│   index.css
-│   index.js
-|
-├───components
-│       PackageCard.jsx
-│
-└───constants
-        packages.js
- ```       
-  ---
-##  ⚙️ Installation & Setup Clone the repository:
-```bash
-git clone https://github.com/madupojumounika/Global-Tour.git
-git cd Global-Tour
-git cd global-tour-pro
-npm install
-npm start
+
+```text
+Global-Tour/
+├── index.html
+├── package.json
+├── postcss.config.js
+├── tailwind.config.js
+├── vite.config.js
+├── .env.example
+├── server/
+│   ├── index.js
+│   ├── middleware/
+│   │   └── auth.js
+│   └── models/
+│       ├── Booking.js
+│       ├── User.js
+│       └── Wishlist.js
+└── src/
+    ├── App.jsx
+    ├── App.test.jsx
+    ├── index.css
+    ├── main.jsx
+    ├── setupTests.js
+    ├── components/
+    │   ├── AiAssistant.jsx
+    │   ├── AuthPage.jsx
+    │   ├── BookingModal.jsx
+    │   ├── BudgetPlanner.jsx
+    │   ├── GlobalExplorer.jsx
+    │   ├── MapModal.jsx
+    │   ├── Navbar.jsx
+    │   ├── PackageCard.jsx
+    │   ├── PackageDetailModal.jsx
+    │   ├── ProfilePage.jsx
+    │   ├── TripsView.jsx
+    │   └── WeatherBadge.jsx
+    ├── constants/
+    │   └── packages.js
+    └── services/
+        ├── storageService.js
+        └── travelApis.js
 ```
----
-## 📂 Project Status
-This project is **Ongoing** and new features will be added.
+
+## Getting Started
+
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+2. **Configure environment variables**:
+   Copy `.env.example` to `.env` and add your MongoDB URI and JWT secret:
+   ```env
+   PORT=5000
+   MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/globaltour?retryWrites=true&w=majority
+   JWT_SECRET=your_random_secret
+   ```
+3. **Start both the Express API and Vite frontend**:
+   ```bash
+   npm run dev:full
+   ```
+   - Frontend: `http://localhost:3000`
+   - Backend API health: `http://localhost:5000/api/health`
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev:full` | Run Express backend and Vite frontend concurrently |
+| `npm run dev` | Run Vite frontend dev server only |
+| `npm run server` | Run Express API server only |
+| `npm run build` | Build production bundle into `dist/` |
+| `npm start` | Start Express production server (serves `dist/` + `/api/*`) |
+| `npm test` | Run Vitest + React Testing Library suite |

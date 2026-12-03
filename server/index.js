@@ -15,23 +15,56 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const distDir = path.resolve(__dirname, '../dist');
 
+let connectionPromise = null;
+
+export async function connectDatabase() {
+  if (mongoose.connection.readyState === 1) {
+    return true;
+  }
+
+  const uri = process.env.MONGODB_URI;
+  if (!uri) {
+    console.warn('[GlobalTour API] MONGODB_URI not set in .env — running in API-offline fallback mode.');
+    return false;
+  }
+
+  if (!connectionPromise) {
+    connectionPromise = mongoose
+      .connect(uri, { serverSelectionTimeoutMS: 5000 })
+      .then(() => {
+        console.log('[GlobalTour API] Connected to MongoDB.');
+        return true;
+      })
+      .catch((err) => {
+        connectionPromise = null;
+        console.warn('[GlobalTour API] MongoDB connection failed:', err.message);
+        return false;
+      });
+  }
+
+  return connectionPromise;
+}
+
 export function createApp() {
   const app = express();
 
   app.use(cors());
   app.use(express.json({ limit: '1mb' }));
 
-  const requireDatabase = (req, res, next) => {
+  const requireDatabase = async (req, res, next) => {
+    if (mongoose.connection.readyState !== 1) {
+      await connectDatabase();
+    }
     if (mongoose.connection.readyState !== 1) {
       return res.status(503).json({
-        error: 'MongoDB is not connected. Set MONGODB_URI in .env and ensure MongoDB is running.'
+        error: 'MongoDB is not connected. Set MONGODB_URI in environment variables.'
       });
     }
     return next();
   };
 
-  // Health check
-  app.get('/api/health', (req, res) => {
+  app.get('/api/health', async (req, res) => {
+    await connectDatabase();
     const connected = mongoose.connection.readyState === 1;
     res.json({
       ok: true,
@@ -220,8 +253,7 @@ export function createApp() {
     }
   });
 
-  // Serve Vite production build if present
-  if (fs.existsSync(distDir)) {
+  if (!process.env.VERCEL && fs.existsSync(distDir)) {
     app.use(express.static(distDir));
     app.get('*', (req, res, next) => {
       if (req.path.startsWith('/api')) return next();
@@ -230,23 +262,6 @@ export function createApp() {
   }
 
   return app;
-}
-
-export async function connectDatabase() {
-  const uri = process.env.MONGODB_URI;
-  if (!uri) {
-    console.warn('[GlobalTour API] MONGODB_URI not set in .env — running in API-offline fallback mode.');
-    return false;
-  }
-
-  try {
-    await mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 });
-    console.log('[GlobalTour API] Connected to MongoDB.');
-    return true;
-  } catch (err) {
-    console.warn('[GlobalTour API] MongoDB connection failed:', err.message);
-    return false;
-  }
 }
 
 const isMainModule =

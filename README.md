@@ -85,3 +85,12 @@ Global-Tour/
 | `npm run build` | Build production bundle into `dist/` |
 | `npm start` | Start Express production server (serves `dist/` + `/api/*`) |
 | `npm test` | Run Vitest + React Testing Library suite |
+
+## Deploy to Vercel
+
+1. Push your repository to GitHub.
+2. Go to [vercel.com/new](https://vercel.com/new) and import `Global-Tour`.
+3. In **Environment Variables**, add:
+   - `MONGODB_URI` (from MongoDB Atlas — make sure Network Access allows `0.0.0.0/0` for Vercel serverless IPs)
+   - `JWT_SECRET` (a long random string)
+4. Click **Deploy** (`vercel.json` builds Vite to `dist/` and routes `/api/*` to `api/index.js`).

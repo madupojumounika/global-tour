@@ -52,41 +52,17 @@ Global-Tour/
 ├── public/
 │   └── og-banner.jpg
 ├── server/
-│   ├── index.js
 │   ├── middleware/
-│   │   └── auth.js
-│   └── models/
-│       ├── Booking.js
-│       ├── User.js
-│       └── Wishlist.js
+│   ├── models/
+│   └── index.js
 ├── src/
 │   ├── components/
-│   │   ├── AiAssistant.jsx
-│   │   ├── AuthPage.jsx
-│   │   ├── BookingModal.jsx
-│   │   ├── BudgetPlanner.jsx
-│   │   ├── GlobalExplorer.jsx
-│   │   ├── MapModal.jsx
-│   │   ├── Navbar.jsx
-│   │   ├── PackageCard.jsx
-│   │   ├── PackageDetailModal.jsx
-│   │   ├── ProfilePage.jsx
-│   │   ├── TripsView.jsx
-│   │   └── WeatherBadge.jsx
 │   ├── constants/
-│   │   └── packages.js
 │   ├── services/
-│   │   ├── storageService.js
-│   │   └── travelApis.js
 │   ├── App.jsx
-│   ├── App.test.jsx
-│   ├── index.css
-│   ├── main.jsx
-│   └── setupTests.js
+│   └── main.jsx
 ├── index.html
 ├── package.json
-├── postcss.config.js
-├── tailwind.config.js
 ├── vercel.json
 └── vite.config.js
 ```
